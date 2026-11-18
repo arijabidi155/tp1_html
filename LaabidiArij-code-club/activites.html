@@ -11,17 +11,238 @@
     <meta name="author" content="Arij Laabidi">
 
     <title>Activités - Club Informatique</title>
+
+    <style>
+        table, th, td {
+            border: 1px solid #555;
+            border-collapse: collapse;
+            padding: 4px 8px;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Cette page accueillera la liste des activités du club lors des prochains TP. -->
+    <!-- Menu de navigation commun -->
+    <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="activites.html" aria-current="page">Activités</a></li>
+        <li><a href="inscription.html">Inscription</a></li>
+    </ul>
+
+    <hr>
+
+    <!-- Cette page présente les activités du club informatique. -->
 
     <h1>Nos activités</h1>
 
-    <p>Le contenu de cette page sera ajouté lors des prochains TP.</p>
+    <p>
+        Le TEK-UP Code Club propose plusieurs activités permettant
+        aux étudiants de développer leurs compétences informatiques,
+        de partager leurs connaissances et de travailler en équipe.
+    </p>
 
-    <p>&copy; 2026 &mdash; Club Informatique &nbsp; Tous droits réservés.</p>
+    <!-- Sommaire -->
+    <h2>Sommaire</h2>
+
+    <ul>
+        <li><a href="#ateliers">Ateliers hebdomadaires</a></li>
+        <li><a href="#hackathon">Hackathon</a></li>
+        <li><a href="#reglement">Règlement</a></li>
+        <li><a href="#lexique">Lexique</a></li>
+        <li><a href="#planning">Planning de la semaine</a></li>
+    </ul>
+
+    <hr>
+
+    <!-- Ateliers hebdomadaires -->
+    <h2 id="ateliers">Ateliers hebdomadaires</h2>
+
+    <p>
+        Des ateliers sont organisés chaque semaine afin de permettre
+        aux membres de découvrir différentes technologies.
+    </p>
+
+    <h3>Thèmes du semestre</h3>
+
+    <ul>
+        <li>Développement web
+            <ul>
+                <li>HTML : structure des pages web.</li>
+                <li>CSS : mise en forme des pages web.</li>
+                <li>JavaScript : programmation côté client.</li>
+            </ul>
+        </li>
+
+        <li>Programmation
+            <ul>
+                <li>Langage C.</li>
+                <li>Python.</li>
+                <li>Algorithmique.</li>
+            </ul>
+        </li>
+
+        <li>Nouvelles technologies
+            <ul>
+                <li>Intelligence artificielle.</li>
+                <li>Cybersécurité.</li>
+                <li>Développement mobile.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr>
+
+    <!-- Hackathon -->
+    <h2 id="hackathon">Hackathon</h2>
+
+    <p>
+        Le club organise un Hackathon pour encourager la créativité,
+        l'innovation et la collaboration entre les étudiants.
+        Les participants doivent concevoir un projet informatique
+        en équipe dans un temps limité.
+    </p>
+
+    <h3>Déroulement du Hackathon</h3>
+
+    <ol>
+        <li>Inscription des participants et formation des équipes.</li>
+        <li>Présentation du thème et choix des idées de projets.</li>
+        <li>Conception et développement des solutions informatiques.</li>
+        <li>Présentation des projets devant le jury.</li>
+        <li>Évaluation et annonce des équipes gagnantes.</li>
+    </ol>
+
+    <hr>
+
+    <!-- Règlement -->
+    <h2 id="reglement">Règlement du club</h2>
+
+    <p>
+        Les membres du club sont invités à consulter le règlement
+        avant de participer aux différentes activités.
+    </p>
+
+    <p>
+        <a href="docs/reglement.pdf" download>
+            Télécharger le règlement du club (format PDF)
+        </a>
+    </p>
+
+    <hr>
+
+    <!-- Lexique -->
+    <h2 id="lexique">Lexique informatique</h2>
+
+    <dl>
+        <dt><strong>HTML</strong></dt>
+        <dd>
+            HyperText Markup Language : langage de balisage utilisé
+            pour structurer le contenu des pages web.
+        </dd>
+
+        <dt><strong>CSS</strong></dt>
+        <dd>
+            Cascading Style Sheets : langage utilisé pour définir
+            la présentation et le style des pages web.
+        </dd>
+
+        <dt><strong>JavaScript</strong></dt>
+        <dd>
+            Langage de programmation permettant de rendre
+            les pages web interactives.
+        </dd>
+
+        <dt><strong>Algorithme</strong></dt>
+        <dd>
+            Suite d'instructions permettant de résoudre
+            un problème ou d'effectuer une tâche.
+        </dd>
+    </dl>
+
+    <p>
+        Pour approfondir vos connaissances, consultez la
+        <a href="https://developer.mozilla.org/fr/docs/Web/HTML"
+           target="_blank"
+           rel="noopener noreferrer">
+            documentation HTML de MDN
+        </a>.
+    </p>
+
+    <hr>
+    <h2 id="tarifs">Tarifs</h2>
+    <p>Ancien tarif : <del>30 DT</del></p>
+    <p>Nouveau tarif : <ins>20 DT</ins></p>
+
+    <hr>
+
+    <!-- Planning de la semaine -->
+    <h2 id="planning">Planning de la semaine</h2>
+
+    <p>
+        Voici le programme hebdomadaire des activités du club.
+    </p>
+
+    <table>
+
+        <caption>Planning hebdomadaire du TEK-UP Code Club</caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Créneau</th>
+                <th scope="col">Lundi</th>
+                <th scope="col">Mercredi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <th scope="row">14h00 - 15h00</th>
+                <td colspan="2">Atelier de développement web</td>
+            </tr>
+
+            <tr>
+                <th scope="row">15h00 - 16h00</th>
+                <td>Programmation C</td>
+                <td rowspan="2">Atelier d'intelligence artificielle</td>
+            </tr>
+
+            <tr>
+                <th scope="row">16h00 - 17h00</th>
+                <td>Travail sur les projets</td>
+            </tr>
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <th scope="row">Total</th>
+                <td>3 heures</td>
+                <td>3 heures</td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+    <p>
+        <a href="#">Retour en haut</a>
+    </p>
+
+    <hr>
+
+    <!-- Pied de page -->
+    <p>
+        <a href="mailto:club@example.com?subject=Contact%20TEK-UP%20Code%20Club">
+            Nous contacter par email
+        </a>
+        |
+        <a href="tel:+21620000000">+216 20 000 000</a>
+    </p>
+
+    <p>
+        <small>
+            &copy; 2026 &mdash; TEK-UP Code Club. Tous droits réservés.
+        </small>
+    </p>
 
 </body>
 </html>
