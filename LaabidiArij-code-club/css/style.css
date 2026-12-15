@@ -1,0 +1,334 @@
+
+/*
+   Héritage depuis body :
+    - font-family
+    - font-size
+    - color
+    - line-height
+*/
+
+/* 1. RESET CSS */
+
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+}
+
+img, video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 2. VARIABLES CSS */
+
+:root {
+    --couleur-principale: #1E3A8A;
+    --couleur-accent: #F97316;
+    --couleur-texte: #1E293B;
+    --couleur-fond: #F8FAFC;
+    --couleur-blanc: #FFFFFF;
+    --couleur-secondaire: #64748B;
+    --couleur-bordure: #CBD5E1;
+}
+
+
+/* =========================================
+   3. TYPOGRAPHIE
+   ========================================= */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+}
+
+
+/* =========================================
+   4. BOITES ET COULEURS
+   ========================================= */
+
+/* Contenu principal */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+
+/* En-tête et pied de page */
+
+header,
+footer {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+    padding: 1.5rem;
+}
+
+/* Titres dans le header et le footer */
+
+header h2,
+footer h2 {
+    color: var(--couleur-blanc);
+}
+
+
+
+/* Hiérarchie des titres */
+
+h1 {
+    font-size: 2rem;
+    color: var(--couleur-principale);
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--couleur-principale);
+    border-bottom: 2px solid var(--couleur-principale);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: var(--couleur-accent);
+    margin-bottom: 0.75rem;
+}
+
+
+/* Citation */
+
+blockquote {
+    border-left: 4px solid var(--couleur-accent);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background-color: var(--couleur-blanc);
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* Abréviations */
+
+abbr[title] {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--couleur-accent);
+    cursor: help;
+}
+
+
+/* Cartes */
+
+article,
+aside,
+fieldset {
+    background-color: var(--couleur-blanc);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+}
+
+
+/* Légendes des images */
+
+figcaption {
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--couleur-secondaire);
+    margin-top: 0.5rem;
+}
+
+
+/* =========================================
+   5. LIENS ET NAVIGATION
+   ========================================= */
+
+/* États des liens : L-V-H-A */
+
+a:link {
+    color: var(--couleur-principale);
+}
+
+a:visited {
+    color: var(--couleur-secondaire);
+}
+
+a:hover {
+    color: var(--couleur-accent);
+}
+
+a:active {
+    color: var(--couleur-principale);
+}
+
+/* Focus visible au clavier */
+
+a:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 4px;
+}
+
+
+
+/* Menu principal */
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header nav li {
+    display: inline-block;
+}
+
+header nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--couleur-blanc);
+}
+
+
+
+/* Effet au survol et au focus du menu */
+
+header nav a:hover,
+header nav a:focus-visible {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--couleur-blanc);
+}
+
+
+/* Page courante */
+
+header nav a[aria-current="page"] {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-blanc);
+    font-weight: bold;
+}
+
+
+/* Liens vers les fichiers PDF */
+
+a[href$=".pdf"]::after {
+    content: " 📄";
+}
+
+/* Liens externes */
+
+a[href^="http"]::after {
+    content: " ↗";
+}
+
+
+
+/* Liens du pied de page */
+
+footer a:link,
+footer a:visited {
+    color: var(--couleur-blanc);
+}
+
+footer a:hover,
+footer a:focus-visible {
+    color: var(--couleur-accent);
+}
+
+
+/* =========================================
+   6. LISTES ET FORMULAIRE
+   ========================================= */
+
+/* Couleur des puces et des numéros */
+
+li::marker {
+    color: var(--couleur-accent);
+    font-weight: bold;
+}
+
+
+
+/* Lexique */
+
+dt {
+    font-weight: bold;
+    color: var(--couleur-principale);
+}
+
+dd {
+    margin-left: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+
+/* Champs du formulaire */
+
+input:not([type="radio"]):not([type="checkbox"]),
+textarea,
+select {
+    font: inherit;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+}
+
+/* Focus des champs */
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--couleur-principale);
+    outline-offset: 2px;
+}
+
+
+/* Bouton Envoyer */
+
+button[type="submit"] {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--couleur-principale);
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Effet au survol du bouton Envoyer */
+
+button[type="submit"]:hover {
+    background-color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
+}
+
+/* Bouton Effacer */
+
+button[type="reset"] {
+    background-color: transparent;
+    color: var(--couleur-principale);
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--couleur-principale);
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* Effet au survol du bouton Effacer */
+
+button[type="reset"]:hover {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+}
