@@ -332,3 +332,237 @@ button[type="reset"]:hover {
     background-color: var(--couleur-principale);
     color: var(--couleur-blanc);
 }
+
+
+/* =========================================
+   TP 5 — FLEXBOX, GRID ET RESPONSIVE
+   ========================================= */
+
+/* En-tête et navigation en Flexbox */
+header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header > a { display: flex; align-items: center; flex-shrink: 0; }
+header h2 { margin: 0; border: 0; padding: 0; }
+header nav { margin-left: auto; }
+header nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+header nav li { display: block; }
+header nav a {
+    border-radius: 6px;
+    transition: color 200ms ease, background-color 200ms ease;
+}
+
+/* Coordonnées flexibles */
+footer address {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-style: normal;
+}
+footer address br { display: none; }
+
+/* Cartes d'activités en Grid */
+.grille-activites {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+.grille-activites article {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--couleur-blanc);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.grille-activites article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+.grille-activites figure { margin-right: 0; margin-left: 0; }
+.grille-activites img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Badge Nouveau */
+.badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--couleur-accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Photo flottante : flow-root contient le flottant */
+.carte-sorties { display: flow-root; grid-column: 1 / -1; }
+.carte-sorties .photo-sorties {
+    float: left;
+    width: min(42%, 260px);
+    margin: 0.25rem 1.25rem 0.75rem 0;
+}
+.carte-sorties .photo-sorties img { width: 100%; height: auto; }
+
+/* Tableau : fusion des bordures, alternance, survol, légende en bas */
+main section:has(> table) { max-width: 100%; overflow-x: auto; }
+table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+}
+caption {
+    caption-side: bottom;
+    padding: 0.75rem;
+    color: var(--couleur-secondaire);
+    font-size: 0.9rem;
+}
+th, td {
+    border: 1px solid var(--couleur-bordure);
+    padding: 0.75rem;
+    text-align: left;
+}
+thead, tfoot { background-color: rgba(30, 58, 138, 0.10); }
+tbody tr:nth-child(even) { background-color: rgba(100, 116, 139, 0.10); }
+tbody tr:hover { background-color: rgba(249, 115, 22, 0.16); }
+
+/* Prévention des débordements */
+main, section, article, aside { min-width: 0; }
+
+/* Apparition progressive du H1 */
+h1 { animation: apparition-titre 700ms ease-out both; }
+@keyframes apparition-titre {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accueil : disposition en zones à partir de 900 px */
+@media (min-width: 900px) {
+    body.page-accueil {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        grid-template-areas: "header header" "main aside" "footer footer";
+        align-items: start;
+    }
+    body.page-accueil > header { grid-area: header; }
+    body.page-accueil > main { grid-area: main; width: 100%; max-width: none; }
+    body.page-accueil > aside { grid-area: aside; margin: 2rem 1rem 2rem 0; }
+    body.page-accueil > footer { grid-area: footer; }
+}
+
+/* Formulaire sur deux colonnes à partir de 700 px */
+@media (min-width: 700px) {
+    form fieldset:first-of-type {
+        display: grid;
+        grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        column-gap: 1rem;
+        row-gap: 0.65rem;
+    }
+    form fieldset:first-of-type br { display: none; }
+    form fieldset:first-of-type legend { grid-column: 1 / -1; }
+}
+
+/* Téléphone */
+@media (max-width: 600px) {
+    header { flex-wrap: wrap; gap: 0.5rem 0.75rem; }
+    header > a img { width: 76px; height: auto; }
+    header h2 { flex: 1; font-size: 1.1rem; }
+    header nav { width: 100%; margin-left: 0; }
+    header nav ul { width: 100%; flex-wrap: wrap; gap: 0.25rem; }
+    header nav li { flex: 1 1 auto; }
+    header nav a { padding: 0.65rem 0.5rem; text-align: center; }
+    main { padding: 1rem; }
+    h1 { font-size: 1.55rem; }
+    .grille-activites, .grille-produits { grid-template-columns: 1fr; }
+    .carte-sorties .photo-sorties {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+    footer { padding: 1rem; }
+    footer address { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+    body.page-accueil > aside { margin: 1rem; }
+}
+
+/* Exercice de transfert : trois cartes produits */
+.grille-produits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 1.5rem;
+}
+.carte-produit {
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+    background: var(--couleur-blanc);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.carte-produit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+.visuel-produit {
+    display: grid;
+    min-height: 150px;
+    place-items: center;
+    border-radius: 8px;
+    background: #e9e2d5;
+    color: #172b46;
+    font-size: 4rem;
+}
+.prix-produit { color: var(--couleur-accent); font-size: 1.25rem; font-weight: 700; }
+
+/* Thème sombre automatique */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --couleur-principale: #9bb8ef;
+        --couleur-accent: #ffad75;
+        --couleur-texte: #e5e7eb;
+        --couleur-fond: #111827;
+        --couleur-blanc: #1f2937;
+        --couleur-secondaire: #aab6c7;
+        --couleur-bordure: #475569;
+    }
+    header, footer { background-color: #0b1220; }
+    .grille-activites article, .carte-produit,
+    article, aside, fieldset, blockquote { background-color: var(--couleur-blanc); }
+    thead, tfoot { background-color: #26364f; }
+    tbody tr:nth-child(even) { background-color: #273449; }
+    tbody tr:hover { background-color: #49372c; }
+    .visuel-produit { background-color: #334155; color: #f8fafc; }
+}
+
+/* Respect de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .grille-activites article:hover, .carte-produit:hover { transform: none; }
+}

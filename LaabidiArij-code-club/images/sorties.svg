@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" role="img" aria-labelledby="title desc">
+<title id="title">Sortie du club</title><desc id="desc">Illustration de trois étudiants qui se retrouvent dans un parc.</desc>
+<rect width="840" height="560" rx="28" fill="#e9e2d5"/><circle cx="690" cy="110" r="58" fill="#d8ad62"/>
+<path d="M0 390 Q180 300 360 390 T840 380 V560 H0Z" fill="#9bb58b"/>
+<path d="M70 390 L110 170 L150 390Z" fill="#6f9475"/><path d="M110 170 Q45 210 75 260 Q25 300 110 320 Q195 300 145 260 Q175 210 110 170Z" fill="#477b60"/>
+<path d="M760 395 L730 210 L700 395Z" fill="#6f9475"/><path d="M730 210 Q665 245 695 290 Q650 335 730 350 Q810 335 765 290 Q795 245 730 210Z" fill="#477b60"/>
+<rect x="270" y="345" width="300" height="18" rx="9" fill="#8b6547"/><path d="M295 360 L280 440 M545 360 L560 440" stroke="#725139" stroke-width="16" stroke-linecap="round"/>
+<circle cx="345" cy="235" r="42" fill="#c98763"/><path d="M305 235 Q305 170 350 180 Q395 185 385 238 Q360 208 305 235Z" fill="#26364b"/><path d="M292 330 Q300 280 345 278 Q390 280 398 330Z" fill="#1e3a5f"/>
+<circle cx="500" cy="235" r="42" fill="#e0ad82"/><path d="M460 230 Q460 170 505 180 Q545 185 540 238 Q515 208 460 230Z" fill="#5a4035"/><path d="M450 330 Q455 280 500 278 Q545 280 550 330Z" fill="#c47b42"/>
+<circle cx="420" cy="205" r="38" fill="#a96d4d"/><path d="M382 205 Q382 150 422 165 Q462 170 458 210 Q430 185 382 205Z" fill="#2d2928"/><path d="M380 325 Q385 260 420 260 Q455 260 460 325Z" fill="#6f7f9a"/>
+<text x="420" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#26364b">Sorties &amp; rencontres</text></svg>
